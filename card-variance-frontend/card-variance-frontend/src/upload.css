@@ -1,0 +1,112 @@
+/* Uses the colours defined in auth.css (--ink, --sheet, --cyan, ...) */
+
+.upload-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.upload-header h1 {
+  margin: 0 0 0.5rem;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.upload-header p {
+  margin: 0 0 2.5rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* The drop area, drawn like a proof sheet with crop marks */
+.drop-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 220px;
+  margin: 14px;               /* room for the crop marks */
+  background: var(--sheet);
+  border: 1px dashed var(--line);
+  cursor: pointer;
+  text-align: center;
+  padding: 2rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.drop-zone:hover { border-color: var(--ink); }
+.drop-zone.is-dragging { background: #e1f4fb; border-color: var(--cyan); border-style: solid; }
+.drop-zone:focus-within { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.drop-title {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.drop-hint { color: var(--muted); }
+
+/* Hidden visually, but still usable by keyboard and screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* File lists */
+.file-section { margin-top: 2.5rem; }
+
+.file-section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.file-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size { color: var(--muted); font-size: 0.9rem; }
+.file-saved { color: var(--success); font-size: 0.9rem; font-weight: 600; }
+
+/* Undo the big auth-page button style for the small Remove button */
+.remove-button {
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.remove-button:hover { background: var(--sheet); }
+
+.upload-button { width: 100%; }
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }

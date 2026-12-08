@@ -1,0 +1,157 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap");
+
+:root {
+  --ink: #1e2a4a;        /* deep printer's ink */
+  --paper: #ffffff;
+  --sheet: #eef1f6;      /* cool proof-sheet grey */
+  --line: #c9d0dc;
+  --muted: #5b6478;
+  --cyan: #00a3d9;
+  --magenta: #d6246e;
+  --yellow: #f2c200;
+  --error: #b3261e;
+  --success: #1f7a4d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Manrope", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Left: the print-proof panel */
+.proof-panel {
+  background: var(--sheet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.proof-sheet {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 5 / 7;          /* invitation card proportions */
+  background: var(--paper);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Crop marks at the four corners */
+.crop {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--ink);
+  border-style: solid;
+  border-width: 0;
+}
+.crop.tl { top: -14px; left: -14px; border-right-width: 1px; border-bottom-width: 1px; }
+.crop.tr { top: -14px; right: -14px; border-left-width: 1px; border-bottom-width: 1px; }
+.crop.bl { bottom: -14px; left: -14px; border-right-width: 1px; border-top-width: 1px; }
+.crop.br { bottom: -14px; right: -14px; border-left-width: 1px; border-top-width: 1px; }
+
+.proof-brand { margin: 0; font-size: 0.95rem; color: var(--muted); }
+.proof-title {
+  margin: 0.25rem 0 1rem;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1.05;
+}
+.proof-note { margin: 0; color: var(--muted); }
+
+/* CMYK colour bar, like the one on a print proof */
+.colour-bar {
+  position: absolute;
+  left: 2rem;
+  bottom: 1.5rem;
+  display: flex;
+  gap: 4px;
+}
+.colour-bar span { width: 18px; height: 10px; }
+.colour-bar .c { background: var(--cyan); }
+.colour-bar .m { background: var(--magenta); }
+.colour-bar .y { background: var(--yellow); }
+.colour-bar .k { background: var(--ink); }
+
+/* Right: the form */
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.auth-box { width: 100%; max-width: 380px; }
+
+.auth-box h1 {
+  margin: 0 0 0.5rem;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.auth-subtitle { margin: 0 0 2rem; color: var(--muted); }
+
+form { display: flex; flex-direction: column; }
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 1rem 0 0.4rem;
+}
+
+input {
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+  border-color: var(--cyan);
+}
+
+button {
+  margin-top: 1.75rem;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+button:hover { background: #2a3a63; }
+button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.field-error, .form-error { color: var(--error); font-size: 0.85rem; margin: 0.4rem 0 0; }
+.form-error { margin-top: 1rem; }
+.form-success { color: var(--success); font-size: 0.9rem; margin: 1rem 0 0; }
+
+.auth-footer { margin-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+.auth-footer a { color: var(--ink); font-weight: 600; }
+.auth-footer a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* Phones and small screens: hide the proof panel, show only the form */
+@media (max-width: 800px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .proof-panel { display: none; }
+}
